@@ -116,7 +116,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1198,2725" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1597,2725" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="is_FolderExist" />
     </Sequence.Variables>
@@ -177,7 +177,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:FolderExistsX DisplayName="Folder Exists-Output Daily Folder" Exists="[is_FolderExist]" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="FolderExistsX_2" Path="[in_Config(&quot;OutputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+Date.Now.ToString(&quot;MMM&quot;)]" />
+    <ui:FolderExistsX DisplayName="Folder Exists-Output Daily Folder" Exists="[is_FolderExist]" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="FolderExistsX_2" Path="[in_Config(&quot;OutputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;MMM&quot;)]" />
     <If Condition="[is_FolderExist]" DisplayName="If-Validate output Daily Folder" sap:VirtualizedContainerService.HintSize="488,435" sap2010:WorkflowViewState.IdRef="If_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -202,7 +202,7 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder Input Daily Folder" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Path="[in_Config(&quot;OutputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+Date.Now.ToString(&quot;MMM&quot;)]" />
+          <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder Input Daily Folder" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Path="[in_Config(&quot;OutputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;MMM&quot;)]" />
         </Sequence>
       </If.Else>
     </If>

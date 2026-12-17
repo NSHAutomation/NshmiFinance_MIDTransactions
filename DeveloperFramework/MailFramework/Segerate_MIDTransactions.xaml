@@ -112,7 +112,7 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Segerate_MIDTransactions" sap:VirtualizedContainerService.HintSize="1397,2677" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Segerate_MIDTransactions" sap:VirtualizedContainerService.HintSize="937,2677" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" Name="midTables" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_NotInMaster" />
@@ -170,7 +170,7 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                           <ui:AppendRange DataTable="[currentKeyValuePairOfTextAndDataTable.Value]" DisplayName="Append Range Workbook-Mid Transactions" sap:VirtualizedContainerService.HintSize="488,227" sap2010:WorkflowViewState.IdRef="AppendRange_1" SheetName="[currentKeyValuePairOfTextAndDataTable.Key]" WorkbookPath="[in_Config(&quot;OutputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+&quot;\Mid_Transactions.xlsx&quot;]" />
-                          <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" ShowExcelWindow="{x:Null}" DisplayName="Excel Process Scope-Remove Dublicates-MID Transactions" sap:VirtualizedContainerService.HintSize="488,859" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_1">
+                          <ueab:ExcelProcessScopeX ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" DisplayAlerts="False" DisplayName="Excel Process Scope-Remove Dublicates-MID Transactions" sap:VirtualizedContainerService.HintSize="488,859" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_1" ShowExcelWindow="False">
                             <ueab:ExcelProcessScopeX.Body>
                               <ActivityAction x:TypeArguments="ui:IExcelProcess">
                                 <ActivityAction.Argument>
