@@ -1,0 +1,6 @@
+{
+  "Name": "NshmiFinance_MID_Transactions",
+  "ProjectType": "Process",
+  "Description": "Robotic Enterprise Framework",
+  "MainFile": "Main.xaml"
+}
