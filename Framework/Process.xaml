@@ -117,7 +117,7 @@
       <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1284,1207" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1397,1207" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="is_FolderExist" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_MIDTransactions" />
@@ -165,6 +165,7 @@
                 <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_BuildMidTransactions">[in_dt_BuildMidTransactions]</InArgument>
                 <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_MID">[in_dt_MID]</InArgument>
                 <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_MIDTransaction">[dt_MIDTransactions]</InArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
           </Sequence>
