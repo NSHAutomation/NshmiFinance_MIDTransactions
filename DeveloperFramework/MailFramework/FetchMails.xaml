@@ -103,7 +103,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="FetchMails" sap:VirtualizedContainerService.HintSize="1198,2414" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="FetchMails" sap:VirtualizedContainerService.HintSize="1597,2414" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="mailsCount" />
     </Sequence.Variables>
@@ -143,7 +143,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:GetOutlookMailMessages FilterByMessageIds="{x:Null}" Account="[in_Config(&quot;BCCMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Get Outlook Desktop Mail Messages" Filter="[&quot;[ReceivedTime] &gt;= '&quot; + DateTime.Today.ToString(&quot;g&quot;) + &quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_1" MailFolder="Nshmi Finance\MID Transactions" MarkAsRead="False" Messages="[out_EmailList]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" TimeoutMS="120000" Top="30" UseISConnection="False">
+                          <ui:GetOutlookMailMessages FilterByMessageIds="{x:Null}" Account="[in_Config(&quot;BCCMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Get Outlook Desktop Mail Messages" Filter="[&quot;[ReceivedTime] &gt;= '&quot; + (If(DateTime.Today.DayOfWeek = DayOfWeek.Monday, DateTime.Today.AddDays(-2), DateTime.Today)).ToString(&quot;g&quot;) + &quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_1" MailFolder="Nshmi Finance\MID Transactions" MarkAsRead="False" Messages="[out_EmailList]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" TimeoutMS="120000" Top="30" UseISConnection="False">
                             <ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
                               <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
                                 <usau:BackupSlot.BackupValues>
@@ -210,7 +210,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;MID Mails Failed To Fetched Count: &quot;+out_EmailList.Count.ToString]" />
-                  <ui:SendOutlookMail ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" Account="[in_Config(&quot;BCCMail&quot;).ToString]" Bcc="[in_Config(&quot;BCCMail&quot;).ToString]" Body="[string.Format(&quot;&lt;P&gt;&lt;SPAN&gt;Greetings,&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Precess has been terminated due to &lt;/SPAN&gt;&lt;SPAN&gt;&lt;STRONG&gt;No Mails Found &lt;/STRONG&gt;&lt;/SPAN&gt;&lt;SPAN&gt;please check and re-process&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Thank you&lt;/SPAN&gt;&lt;/P&gt;&quot;)]" Cc="[in_Config(&quot;CCMail&quot;).ToString]" ConnectionMode="Undefined" CreatedAfterSolutionSupport="False" DisplayName="Send Outlook Desktop Mail Message" sap:VirtualizedContainerService.HintSize="416,327" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="MID Transactions Process | Terminated" To="[in_Config(&quot;MailTo&quot;).ToString]" UseISConnection="False">
+                  <ui:SendOutlookMail ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" Account="[in_Config(&quot;BCCMail&quot;).ToString]" Bcc="[in_Config(&quot;BCCMail&quot;).ToString]" Body="[string.Format(&quot;&lt;P&gt;&lt;SPAN&gt;Greetings,&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Precess has been terminated due to &lt;/SPAN&gt;&lt;SPAN&gt;&lt;STRONG&gt;No Mails Found &lt;/STRONG&gt;&lt;/SPAN&gt;&lt;SPAN&gt;please check and re-process&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Thank you&lt;/SPAN&gt;&lt;/P&gt;&quot;)]" Cc="[in_Config(&quot;CCMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Send Outlook Desktop Mail Message" sap:VirtualizedContainerService.HintSize="416,327" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="MID Transactions Process | Terminated" To="[in_Config(&quot;MailTo&quot;).ToString]" UseISConnection="False">
                     <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
                       <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
                         <usau:BackupSlot.BackupValues>
