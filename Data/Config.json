@@ -1,9 +1,9 @@
 {
   "Settings": {
     "logF_BusinessProcessName": "Framework",
-    "InputFolder":"C:\\Users\\SalesBot\\Desktop\\LAPBOT\\Finance\\NshmiFinance_MID_Transactions\\Inputs\\",
-    "OutputFolder":"C:\\Users\\SalesBot\\Desktop\\LAPBOT\\Finance\\NshmiFinance_MID_Transactions\\Output\\",
-    "MID_MasterData":"C:\\Users\\SalesBot\\Desktop\\LAPBOT\\Finance\\NshmiFinance_MID_Transactions\\List of MID's.xlsx",
+    "InputFolder":"X:\\MID Transactions\\Inputs\\",
+    "OutputFolder":"X:\\MID Transactions\\Output\\",
+    "MID_MasterData":"X:\\MID Transactions\\List of MID's.xlsx",
     "MailTo":"ghouse@nshama.ae",
     "CCMail":"hameed@nshama.ae",
     "BCCMail":"automation@nshama.ae"
