@@ -148,7 +148,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="DownloadReport" sap:VirtualizedContainerService.HintSize="937,4369" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="DownloadReport" sap:VirtualizedContainerService.HintSize="1349,4869" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="mailAttachments" />
     </Sequence.Variables>
@@ -157,21 +157,43 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Sequence-Download report" sap:VirtualizedContainerService.HintSize="650,4346" sap2010:WorkflowViewState.IdRef="Sequence_28">
+    <Sequence DisplayName="Sequence-Download report" sap:VirtualizedContainerService.HintSize="650,4846" sap2010:WorkflowViewState.IdRef="Sequence_28">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <TryCatch DisplayName="Try Catch-Download Report" sap:VirtualizedContainerService.HintSize="616,4263" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch DisplayName="Try Catch-Download Report" sap:VirtualizedContainerService.HintSize="616,4763" sap2010:WorkflowViewState.IdRef="TryCatch_2">
         <TryCatch.Try>
-          <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="594,3696" sap2010:WorkflowViewState.IdRef="Sequence_24">
+          <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="594,4196" sap2010:WorkflowViewState.IdRef="Sequence_24">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:SaveMailAttachments ResourceAttachments="{x:Null}" Attachments="[mailAttachments]" DisplayName="Save Email Attachments" ExcludeInlineAttachments="False" Filter=".xls|.xlsx" FolderPath="[in_Config(&quot;InputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;MMM&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;dd-MM-yyyy&quot;)]" sap:VirtualizedContainerService.HintSize="560,227" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_2" Message="[in_TransactionItem]" OverwriteExisting="True" />
+            <If Condition="[Date.Now.DayOfWeek.ToString().ToLower() = &quot;monday&quot;]" DisplayName="Save MID transaction email attachments based on day." sap:VirtualizedContainerService.HintSize="560,727" sap2010:WorkflowViewState.IdRef="If_8">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,278" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:SaveMailAttachments ResourceAttachments="{x:Null}" Attachments="[mailAttachments]" DisplayName="Save Email Attachments" ExcludeInlineAttachments="False" Filter=".xls|.xlsx" FolderPath="[in_Config(&quot;InputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;MMM&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;dd-MM-yyyy&quot;)]" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_3" Message="[in_TransactionItem]" OverwriteExisting="False" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,278" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:SaveMailAttachments ResourceAttachments="{x:Null}" Attachments="[mailAttachments]" DisplayName="Save Email Attachments" ExcludeInlineAttachments="False" Filter=".xls|.xlsx" FolderPath="[in_Config(&quot;InputFolder&quot;).ToString+Date.Now.ToString(&quot;yyyy&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;MMM&quot;)+&quot;\&quot;+Date.Now.ToString(&quot;dd-MM-yyyy&quot;)]" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_2" Message="[in_TransactionItem]" OverwriteExisting="True" />
+                </Sequence>
+              </If.Else>
+            </If>
             <If Condition="[mailAttachments.Count&gt;0]" DisplayName="If-Validate Attachments" sap:VirtualizedContainerService.HintSize="560,3409" sap2010:WorkflowViewState.IdRef="If_5">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
