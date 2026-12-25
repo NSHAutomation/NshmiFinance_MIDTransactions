@@ -1,7 +1,7 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="FetchMails" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
-    <x:Property Name="out_EmailList" Type="OutArgument(scg:List(snm:MailMessage))" />
+    <x:Property Name="out_fetchedMails" Type="OutArgument(scg:List(snm:MailMessage))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -101,49 +101,55 @@
       <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="FetchMails" sap:VirtualizedContainerService.HintSize="1597,2414" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="FetchMails" sap:VirtualizedContainerService.HintSize="1079,3062" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="mailsCount" />
+      <Variable x:TypeArguments="scg:List(snm:MailMessage)" Name="emailList" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Sequence-Fetch Mails" sap:VirtualizedContainerService.HintSize="650,2391" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Sequence-Fetch Mails" sap:VirtualizedContainerService.HintSize="650,3039" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <TryCatch DisplayName="Try Catch-Fetch Mails" sap:VirtualizedContainerService.HintSize="616,2308" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch DisplayName="Try Catch-Fetch Mails" sap:VirtualizedContainerService.HintSize="616,2956" sap2010:WorkflowViewState.IdRef="TryCatch_1">
         <TryCatch.Try>
-          <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="522,1977" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="522,2625" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:RetryScope DisplayName="Retry Scope Fetch Mails" sap:VirtualizedContainerService.HintSize="488,853" sap2010:WorkflowViewState.IdRef="RetryScope_1" LogRetriedExceptions="True" NumberOfRetries="3" RetriedExceptionsLogLevel="Error">
+            <ui:RetryScope DisplayName="Retry Scope Fetch Mails" sap:VirtualizedContainerService.HintSize="488,1501" sap2010:WorkflowViewState.IdRef="RetryScope_1" LogRetriedExceptions="True" NumberOfRetries="3" RetriedExceptionsLogLevel="Error">
               <ui:RetryScope.ActivityBody>
                 <ActivityAction>
-                  <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="486,565" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="486,1213" sap2010:WorkflowViewState.IdRef="Sequence_11">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <TryCatch DisplayName="Try Catch-Fetch Mails" sap:VirtualizedContainerService.HintSize="452,505" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                    <TryCatch DisplayName="Try Catch-Fetch Mails" sap:VirtualizedContainerService.HintSize="452,1153" sap2010:WorkflowViewState.IdRef="TryCatch_2">
                       <TryCatch.Try>
-                        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,822" sap2010:WorkflowViewState.IdRef="Sequence_8">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:GetOutlookMailMessages FilterByMessageIds="{x:Null}" Account="[in_Config(&quot;BCCMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Get Outlook Desktop Mail Messages" Filter="[&quot;[ReceivedTime] &gt;= '&quot; + (If(DateTime.Today.DayOfWeek = DayOfWeek.Monday, DateTime.Today.AddDays(-2), DateTime.Today)).ToString(&quot;g&quot;) + &quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_1" MailFolder="Nshmi Finance\MID Transactions" MarkAsRead="False" Messages="[out_EmailList]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" TimeoutMS="120000" Top="30" UseISConnection="False">
+                          <ui:GetOutlookMailMessages FilterByMessageIds="{x:Null}" Account="[in_Config(&quot;CollectionsMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Get Outlook Desktop Mail Messages-FAB" Filter="[&quot;[ReceivedTime] &gt;= '&quot; + (If(DateTime.Today.DayOfWeek = DayOfWeek.Monday, DateTime.Today.AddDays(-2), DateTime.Today)).ToString(&quot;g&quot;) + &quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_1" MailFolder="Inbox\FAB Credit Card" MarkAsRead="False" Messages="[emailList]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" TimeoutMS="120000" Top="30" UseISConnection="False">
                             <ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
                               <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
                                 <usau:BackupSlot.BackupValues>
@@ -152,6 +158,39 @@
                               </usau:BackupSlot>
                             </ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
                           </ui:GetOutlookMailMessages>
+                          <Assign DisplayName="Assign-FAB" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:List(snm:MailMessage)">[out_fetchedMails]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:List(snm:MailMessage)">[New List(Of System.Net.Mail.MailMessage)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign-FAB" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_16">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:List(snm:MailMessage)">[out_fetchedMails]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:List(snm:MailMessage)">[out_fetchedMails.Concat(emailList).ToList()]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:GetOutlookMailMessages FilterByMessageIds="{x:Null}" Account="[in_Config(&quot;CollectionsMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Get Outlook Desktop Mail Messages-Entertinment" Filter="[&quot;[ReceivedTime] &gt;= '&quot; + (If(DateTime.Today.DayOfWeek = DayOfWeek.Monday, DateTime.Today.AddDays(-2), DateTime.Today)).ToString(&quot;g&quot;) + &quot;'&quot;]" GetAttachements="False" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_2" MailFolder="Inbox\Network CC" MarkAsRead="False" Messages="[emailList]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" TimeoutMS="120000" Top="30" UseISConnection="False">
+                            <ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
+                              <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
+                                <usau:BackupSlot.BackupValues>
+                                  <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                                </usau:BackupSlot.BackupValues>
+                              </usau:BackupSlot>
+                            </ui:GetOutlookMailMessages.ConnectionDetailsBackupSlot>
+                          </ui:GetOutlookMailMessages>
+                          <Assign DisplayName="Assign-Entertinment" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:List(snm:MailMessage)">[out_fetchedMails]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:List(snm:MailMessage)">[out_fetchedMails.Concat(emailList).ToList()]</InArgument>
+                            </Assign.Value>
+                          </Assign>
                         </Sequence>
                       </TryCatch.Try>
                       <TryCatch.Catches>
@@ -186,11 +225,11 @@
               </ui:RetryScope.ActivityBody>
               <ui:RetryScope.Condition>
                 <ActivityFunc x:TypeArguments="x:Boolean">
-                  <ui:CheckTrue ErrorMessage="{x:Null}" DisplayName="Check True" Expression="[out_EmailList.Count&gt;0]" sap:VirtualizedContainerService.HintSize="462,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" Result="[mailsCount]" />
+                  <ui:CheckTrue ErrorMessage="{x:Null}" DisplayName="Check True" Expression="[emailList.Count&gt;0]" sap:VirtualizedContainerService.HintSize="462,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" Result="[mailsCount]" />
                 </ActivityFunc>
               </ui:RetryScope.Condition>
             </ui:RetryScope>
-            <If Condition="[out_EmailList.Count&gt;0]" DisplayName="Checks email list count, logs status, or throws exception." sap:VirtualizedContainerService.HintSize="488,1064" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[emailList.Count&gt;0]" DisplayName="Checks email list count, logs status, or throws exception." sap:VirtualizedContainerService.HintSize="488,1064" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_6">
                   <sap:WorkflowViewStateService.ViewState>
@@ -198,7 +237,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;MID Mails Successcully Fetched Count: &quot;+out_EmailList.Count.ToString]" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;MID Mails Successcully Fetched Count: &quot;+out_fetchedMails.Count.ToString]" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -209,7 +248,7 @@
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;MID Mails Failed To Fetched Count: &quot;+out_EmailList.Count.ToString]" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;MID Mails Failed To Fetched Count: &quot;+emailList.Count.ToString]" />
                   <ui:SendOutlookMail ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" Account="[in_Config(&quot;BCCMail&quot;).ToString]" Bcc="[in_Config(&quot;BCCMail&quot;).ToString]" Body="[string.Format(&quot;&lt;P&gt;&lt;SPAN&gt;Greetings,&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Precess has been terminated due to &lt;/SPAN&gt;&lt;SPAN&gt;&lt;STRONG&gt;No Mails Found &lt;/STRONG&gt;&lt;/SPAN&gt;&lt;SPAN&gt;please check and re-process&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Thank you&lt;/SPAN&gt;&lt;/P&gt;&quot;)]" Cc="[in_Config(&quot;CCMail&quot;).ToString]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="False" DisplayName="Send Outlook Desktop Mail Message" sap:VirtualizedContainerService.HintSize="416,327" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="MID Transactions Process | Terminated" To="[in_Config(&quot;MailTo&quot;).ToString]" UseISConnection="False">
                     <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
                       <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
