@@ -6,7 +6,8 @@
     "MID_MasterData":"X:\\MID Transactions\\List of MID's.xlsx",
     "MailTo":"ghouse@nshama.ae",
     "CCMail":"hameed@nshama.ae",
-    "BCCMail":"automation@nshama.ae"
+    "BCCMail":"automation@nshama.ae",
+    "CollectionsMail":"collections@nshama.ae"
   },
   "Constants": {
     "MaxRetryNumber": 0,
